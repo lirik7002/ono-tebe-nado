@@ -1,70 +1,70 @@
 /* ===== ОБЩИЕ ЭЛЕМЕНТЫ ===== */
 
 .overlay {
-  position: absolute;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.6);
-  z-index: 1;
+  position: absolute; /* Позиционируем абсолютно относительно ближайшего родителя с position: relative */
+  inset: 0; /* Сокращение для top: 0; right: 0; bottom: 0; left: 0 (растягивает на весь родительский блок) */
+  background-color: rgba(0, 0, 0, 0.6); /* Черный полупрозрачный фон (затемнение) */
+  z-index: 1; /* Поднимаем слой затемнения выше фона, но ниже текста */
 }
 
 /* ===== ШАПКА ===== */
 
 .header {
-  display: grid;
-  grid-template-columns: 1fr min-content 1fr;
-  align-items: center;
-  padding: 40px 50px;
+  display: grid; /* Включаем Grid-сетку */
+  grid-template-columns: 1fr min-content 1fr; /* 3 колонки: меню занимает доступное место, логотип — по содержимому, адрес — доступное место */
+  align-items: center; /* Выравниваем элементы по вертикали по центру */
+  padding: 40px 50px; /* Внутренние отступы: 40px сверху/снизу, 50px слева/справа */
 }
 
 .header__menu {
-  justify-self: start;
+  justify-self: start; /* Прижимаем меню к левому краю своей ячейки Grid */
 }
 
 .header__links-list {
-  display: flex;
-  gap: 30px;
+  display: flex; /* Выстраиваем ссылки в строку */
+  gap: 30px; /* Отступ между ссылками */
 }
 
 .header__links-list-item {
-  list-style: circle;
-  margin-left: 18px;
+  list-style: circle; /* Возвращаем маркеры-кружочки для пунктов меню (кроме первого) */
+  margin-left: 18px; /* Отступ слева, чтобы маркер не прилипал к тексту */
 }
 
 .header__links-list-item_no-bullit {
-  list-style: none;
-  margin-left: 0;
+  list-style: none; /* Убираем маркер у активного пункта */
+  margin-left: 0; /* Убираем отступ слева для первого пункта */
 }
 
 .header__link {
   font-size: 18px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration: underline; /* Подчеркиваем ссылки */
+  text-underline-offset: 4px; /* Отодвигаем линию подчеркивания от текста на 4px */
 }
 
 .header__link_active {
-  text-decoration: none;
+  text-decoration: none; /* Убираем подчеркивание у активной ссылки */
 }
 
 .header__logo {
   display: block;
-  width: 140px;
+  width: 140px; /* Фиксированная ширина логотипа */
 }
 
 .header__address {
-  justify-self: end;
-  max-width: 220px;
+  justify-self: end; /* Прижимаем адрес к правому краю ячейки Grid */
+  max-width: 220px; /* Ограничиваем ширину блока с адресом */
 }
 
 /* ===== АДРЕС ===== */
 
 .address {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  font-style: normal;
+  flex-direction: column; /* Элементы адреса выстраиваем в столбик */
+  align-items: flex-start; /* Прижимаем текст к левому краю */
+  font-style: normal; /* Убираем курсив, который браузер ставит тегу address по умолчанию */
   font-size: 18px;
-  line-height: 1.4;
-  gap: 4px;
+  line-height: 1.4; /* Межстрочный интервал */
+  gap: 4px; /* Отступы между строками адреса */
 }
 
 .address a {
@@ -75,69 +75,69 @@
 /* ===== ОБЛОЖКА ===== */
 
 .cover {
-  position: relative;
-  min-height: 757px;
-  padding: 165px 50px 50px;
-  background-image: url("../images/cover.jpg");
-  background-size: cover;
-  background-position: center;
+  position: relative; /* Нужно для позиционирования оверлея и текста */
+  min-height: 757px; /* Минимальная высота блока обложки */
+  padding: 165px 50px 50px; /* Отступы: сверху 165px, по бокам 50px, снизу 50px */
+  background-image: url("../images/cover.jpg"); /* Фоновое изображение */
+  background-size: cover; /* Масштабируем фон, чтобы он полностью заполнил блок */
+  background-position: center; /* Центрируем фоновое изображение */
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  flex-direction: column; /* Выстраиваем заголовок и описание в колонку */
+  justify-content: space-between; /* Распределяем пространство: заголовок вверху, описание внизу */
 }
 
 .cover__title {
   position: relative;
-  z-index: 2;
+  z-index: 2; /* Поднимаем текст выше затемняющего оверлея */
   color: #fff;
   font-size: 100px;
-  font-weight: 700;
-  line-height: 1.15;
-  text-transform: uppercase;
-  letter-spacing: 30px;
+  font-weight: 700; /* Жирное начертание */
+  line-height: 1.15; /* Межстрочный интервал */
+  text-transform: uppercase; /* Все буквы заглавные */
+  letter-spacing: 30px; /* Увеличиваем расстояние между буквами */
 }
 
 .aligned-text {
-  display: block;
+  display: block; /* Каждое слово на новой строке */
 }
 
 .aligned-text_left {
-  text-align: left;
+  text-align: left; /* Выравнивание по левому краю */
 }
 
 .aligned-text_center {
-  text-align: center;
+  text-align: center; /* Выравнивание по центру */
 }
 
 .aligned-text_right {
-  text-align: right;
+  text-align: right; /* Выравнивание по правому краю */
 }
 
 .no-letter-spacing {
-  letter-spacing: 0;
+  letter-spacing: 0; /* Сброс межбуквенного интервала (если нужно) */
 }
 
 .cover__description {
   position: relative;
-  z-index: 2;
+  z-index: 2; /* Текст выше оверлея */
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  align-items: center; /* Выравниваем текст и кнопку по центру по вертикали */
+  justify-content: space-between; /* Текст слева, кнопка справа */
+  gap: 20px; /* Минимальный отступ между ними */
 }
 
 .cover__description-text {
   color: #fff;
   font-size: 22px;
   text-transform: uppercase;
-  word-spacing: 16px;
+  word-spacing: 16px; /* Увеличиваем расстояние между словами */
 }
 
 .bet-button {
-  border: 1px solid #fff;
-  background: transparent;
+  border: 1px solid #fff; /* Белая рамка */
+  background: transparent; /* Прозрачный фон */
   color: #fff;
-  padding: 12px 32px;
+  padding: 12px 32px; /* Внутренние отступы кнопки */
   font-size: 18px;
   text-transform: uppercase;
 }
@@ -145,39 +145,39 @@
 /* ===== ЛОТЫ ===== */
 
 .lots {
-  padding: 180px 50px 120px;
+  padding: 180px 50px 120px; /* Отступы секции лотов */
 }
 
 .lots__heading {
-  margin-bottom: 40px;
-  padding-left: 40px;
+  margin-bottom: 40px; /* Отступ снизу от заголовка до карточек */
+  padding-left: 40px; /* Сдвигаем заголовок вправо */
   font-size: 40px;
   text-transform: uppercase;
 }
 
 .lots__card-list {
   display: flex;
-  flex-wrap: wrap;
-  gap: 25px;
+  flex-wrap: wrap; /* Разрешаем перенос карточек на новую строку */
+  gap: 25px; /* Отступы между карточками */
 }
 
 .lots__card-list-item {
-  width: 430px;
-  min-height: 450px;
+  width: 430px; /* Фиксированная ширина одной карточки */
+  min-height: 450px; /* Минимальная высота карточки */
 }
 
 .card-link {
   display: block;
-  height: 100%;
+  height: 100%; /* Ссылка занимает всю высоту родительского li */
 }
 
 .card {
-  position: relative;
+  position: relative; /* Для позиционирования оверлея внутри */
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
-  padding: 50px 40px;
+  flex-direction: column; /* Текст в карточке в колонку */
+  justify-content: space-between; /* Заголовок вверху, текст внизу */
+  height: 100%; /* Карточка занимает всю высоту ссылки */
+  padding: 50px 40px; /* Внутренние отступы в карточке */
   background-size: cover;
   background-position: center;
   color: #fff;
@@ -198,7 +198,7 @@
 .card__title,
 .card__text {
   position: relative;
-  z-index: 2;
+  z-index: 2; /* Текст в карточке выше затемнения */
 }
 
 .card__title {
@@ -214,9 +214,9 @@
 }
 
 .lots__look-more-link {
-  display: inline-block;
-  margin-top: 30px;
-  padding-left: 40px;
+  display: inline-block; /* Позволяет задавать отступы ссылке */
+  margin-top: 30px; /* Отступ сверху от карточек */
+  padding-left: 40px; /* Сдвигаем ссылку вправо */
   font-size: 20px;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -226,40 +226,40 @@
 
 .about {
   display: grid;
-  grid-template-columns: 430px 1fr;
-  gap: 40px;
-  padding: 35px 50px 180px;
+  grid-template-columns: 430px 1fr; /* Две колонки: левая фиксированная (логотип), правая занимает остаток места */
+  gap: 40px; /* Отступ между колонками */
+  padding: 35px 50px 180px; /* Внутренние отступы секции */
 }
 
 .about__column_left {
   display: flex;
-  justify-content: center;
+  justify-content: center; /* Центрируем логотип по горизонтали в колонке */
 }
 
 .about__logo {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: center; /* Центрируем логотип по вертикали внутри круга */
+  justify-content: center; /* Центрируем логотип по горизонтали внутри круга */
   width: 240px;
   height: 240px;
-  border-radius: 50%;
-  background-color: #000;
+  border-radius: 50%; /* Делаем круглым */
+  background-color: #000; /* Черный фон круга */
 }
 
 .about__logo-image {
-  width: 140px;
+  width: 140px; /* Ширина картинки внутри круга */
 }
 
 .about__title {
-  margin: 100px 0 80px;
+  margin: 100px 0 80px; /* Отступы: 100px сверху, 80px снизу */
   font-size: 40px;
   text-transform: uppercase;
 }
 
 .about__text {
   display: flex;
-  flex-direction: column;
-  gap: 24px;
+  flex-direction: column; /* Абзацы текста в колонку */
+  gap: 24px; /* Отступ между абзацами */
   font-size: 20px;
   line-height: 1.2;
 }
@@ -268,8 +268,8 @@
 
 .footer {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  align-items: start;
+  grid-template-columns: 1fr 1fr 1fr; /* Три равные колонки */
+  align-items: start; /* Выравниваем содержимое по верхнему краю */
   padding: 50px;
 }
 
@@ -278,14 +278,14 @@
 }
 
 .footer__menu {
-  justify-self: center;
+  justify-self: center; /* Центрируем меню во второй колонке Grid */
 }
 
 .footer__menu-list {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
+  flex-direction: column; /* Ссылки в меню подвала в столбик */
+  align-items: center; /* Центрируем текст ссылок */
+  gap: 6px; /* Небольшой отступ между ссылками */
 }
 
 .footer__menu-link {
@@ -300,8 +300,8 @@
 
 .footer__social-list {
   display: flex;
-  justify-content: flex-end;
-  gap: 24px;
+  justify-content: flex-end; /* Прижимаем иконки к правому краю */
+  gap: 24px; /* Расстояние между иконками */
 }
 
 .footer__social-icon {
